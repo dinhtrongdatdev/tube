@@ -41,6 +41,14 @@ a{color:var(--mint)}
 .features p{color:#17405a}
 .list{display:grid;gap:24px;list-style:none;padding:0}
 .list h3{margin-bottom:4px}
+/* App TikSạch */
+.tik{background:#1d1412;display:grid;gap:36px}
+.tik .brand{margin-bottom:20px}
+.tik .brand b,.tik a{color:#ff7d64}
+.tik p,.tik li{color:#dccbc6}
+.tik ul{padding-left:20px;margin:16px 0 26px;display:grid;gap:8px}
+.tik a.button{background:#ff5a3c;color:#1a0b07}
+.tik .phone{background:#0b0706;box-shadow:0 0 0 2px #6b3a2e}
 /* Ảnh các chế độ: điện thoại lướt ngang, màn hình rộng xếp lưới */
 .modes{display:grid;grid-auto-flow:column;grid-auto-columns:min(236px,68vw);gap:16px;list-style:none;padding:4px 20px 16px;margin:0 -20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px}
 .modes li{background:var(--card);border-radius:24px;padding:12px;scroll-snap-align:start}
@@ -68,7 +76,7 @@ a{color:var(--mint)}
 footer{background:var(--deep);font-size:15px;display:grid;gap:12px;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 @media(min-width:760px){
   section,header,footer{padding-block:72px}
-  .hero,.drama{grid-template-columns:1.2fr 1fr;align-items:center}
+  .hero,.drama,.tik{grid-template-columns:1.2fr 1fr;align-items:center}
   .list{grid-template-columns:1fr 1fr;gap:32px 48px}
   .modes{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}
   .wide figure{grid-template-columns:1.5fr 1fr;gap:36px}
@@ -151,6 +159,26 @@ footer{background:var(--deep);font-size:15px;display:grid;gap:12px;padding-botto
   <div class="phone"><img src="anh/phimngan.webp" width="540" height="1105" loading="lazy" alt="Màn xem phim ngắn: video ở trên, tab Phim liên quan và danh sách tập ở dưới"></div>
 </section>
 
+<section class="tik" id="tiksach">
+  <div>
+    <div class="brand"><img src="tiksach.svg" alt=""><span>Tik<b>Sạch</b></span></div>
+    <h2>Chỉ xem TikTok? Có app riêng, chỉ 2 MB</h2>
+    <p>TikSạch làm riêng cho điện thoại: mở nhanh, năm nút dưới tay như app quen dùng. Cài song song với TubeSạch được.</p>
+    <ul>
+      <li>Tải trước video kế tiếp, mạng yếu vẫn đỡ phải chờ</li>
+      <li>Tự chọn bản video vừa màn hình để đỡ tốn 4G</li>
+      <li>Phim ngắn nhiều tập, nhớ tập đang xem, lưu xem sau</li>
+      <li>Chỉnh tốc độ, độ nét, hẹn giờ, nghe khi tắt màn hình</li>
+    </ul>
+    <a class="button" href="https://github.com/dinhtrongdatdev/tube/releases/download/tiksach-v1.0.0/TikSach-arm64.apk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.500 3h3v9l3.500-3.500 2 2-7 7-7-7 2-2 3.500 3.500zM4 18.500h16v2.500H4z"/></svg>
+      Tải TikSạch cho điện thoại
+    </a>
+    <p class="small">Android 8 trở lên, cần Android System WebView bản mới. <a href="https://github.com/dinhtrongdatdev/tube/releases/download/tiksach-v1.0.0/TikSach-arm32.apk">Máy cũ báo không cài được? Tải bản 32-bit</a></p>
+  </div>
+  <div class="phone"><img src="anh/tiksach.webp" width="540" height="1105" loading="lazy" alt="TikSạch: phim ngắn ở trên, danh sách tập ở dưới, năm nút Dành cho bạn, Phim ngắn, Tìm kiếm, Đã xem, Thêm"></div>
+</section>
+
 <section class="kids">
   <h2>Cho bé xem mà vẫn yên tâm</h2>
   <p>Chế độ Cho bé khóa bằng mã PIN, tắt mở lại app vẫn khóa. Video bị chặn được bỏ qua trong im lặng: app tự sang video khác hoặc về trang chủ.</p>
@@ -173,6 +201,7 @@ footer{background:var(--deep);font-size:15px;display:grid;gap:12px;padding-botto
   <div class="files">
     <a href="https://github.com/dinhtrongdatdev/tube/releases/latest/download/TubeSach-arm64.apk"><b>Điện thoại, máy tính bảng</b><span>Bản ARM 64-bit, cho hầu hết máy từ 2017 tới nay</span></a>
     <a href="https://github.com/dinhtrongdatdev/tube/releases/latest/download/TubeSach-arm32.apk"><b>Tivi Android, TV box, máy cũ</b><span>Bản ARM 32-bit, chọn bản này nếu bản kia báo không cài được</span></a>
+    <a href="#tiksach"><b>TikSạch, app TikTok riêng</b><span>Chỉ 2 MB, cho người chỉ xem TikTok và phim ngắn</span></a>
   </div>
 </section>
 </main>
