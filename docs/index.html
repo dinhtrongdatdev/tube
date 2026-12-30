@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TubeSạch: YouTube và TikTok không quảng cáo trên Android</title>
+<meta name="description" content="Ứng dụng Android xem YouTube, Shorts và phim ngắn TikTok không quảng cáo. Nghe khi tắt màn hình, tua x3, hẹn giờ ngủ, karaoke, YouTube Kids, tivi.">
+<meta name="theme-color" content="#10233F">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tube.histay.vn/">
+<meta property="og:title" content="TubeSạch: YouTube và TikTok không quảng cáo">
+<meta property="og:description" content="Nghe khi tắt màn hình, tua x3, hẹn giờ ngủ, chế độ lái xe, karaoke, cho bé và tivi.">
+<meta property="og:image" content="https://tube.histay.vn/og.png">
+<link rel="canonical" href="https://tube.histay.vn/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--navy:#10233f;--deep:#0b1a30;--card:#1a3458;--mint:#4de0b8;--ink:#fff;--soft:#c3d0e2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+section,header,footer{padding:48px max(20px,calc((100vw - 1080px)/2))}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(36px,10vw,60px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin-bottom:24px}
+h3{font-size:19px;line-height:1.35}
+p{color:var(--soft);max-width:62ch}
+a{color:var(--mint)}
+:focus-visible{outline:3px solid #ffc94d;outline-offset:3px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;margin-bottom:36px}
+.brand img{width:40px;height:40px}
+.brand b{color:var(--mint)}
+.hero{display:grid;gap:40px;background:linear-gradient(#17325a,var(--navy))}
+.hero p{font-size:18px;margin:18px 0 26px}
+.button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 24px;border-radius:18px;background:var(--mint);color:var(--navy);font-size:18px;font-weight:700;text-decoration:none;max-width:420px}
+.button svg{width:22px;height:22px;flex:none}
+.small{font-size:15px;margin-top:12px}
+.phone{width:min(300px,78vw);margin:0 auto;padding:10px;border-radius:40px;background:#060d18;box-shadow:0 0 0 2px #35547f,0 28px 0 -12px #0a182c}
+.phone img{display:block;width:100%;height:auto;border-radius:31px}
+/* Tính năng */
+.features{background:var(--mint);color:var(--navy)}
+.features p{color:#17405a}
+.list{display:grid;gap:24px;list-style:none;padding:0}
+.list h3{margin-bottom:4px}
+/* Ảnh các chế độ: điện thoại lướt ngang, màn hình rộng xếp lưới */
+.modes{display:grid;grid-auto-flow:column;grid-auto-columns:min(236px,68vw);gap:16px;list-style:none;padding:4px 20px 16px;margin:0 -20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px}
+.modes li{background:var(--card);border-radius:24px;padding:12px;scroll-snap-align:start}
+.modes img{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:14px}
+.modes h3,.modes p{padding:0 6px}
+.modes p{font-size:16px;padding-bottom:8px}
+.wide{background:var(--deep);display:grid;gap:40px}
+.wide h2{margin-bottom:0}
+.wide figure{margin:0;display:grid;gap:18px;align-items:center}
+.wide img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 2px #35547f}
+.wide h3{font-size:24px;margin-bottom:8px}
+.drama{display:grid;gap:36px}
+.drama ul{padding-left:20px;margin:16px 0 0;display:grid;gap:8px;color:var(--soft)}
+.kids{background:#fff;color:var(--navy)}
+.kids p,.kids li{color:#3a4d68}
+.kids ul{padding-left:20px;margin-top:16px;display:grid;gap:8px}
+.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:18px;margin-bottom:28px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;color:var(--soft)}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:14px;background:var(--card);color:var(--mint);font-weight:700;display:grid;place-items:center}
+.steps b{color:#fff}
+.files{display:grid;gap:12px}
+.files a{display:block;background:var(--card);border-radius:20px;padding:18px 20px;color:#fff;text-decoration:none}
+.files b{display:block;font-size:18px;color:var(--mint)}
+.files span{color:var(--soft);font-size:16px}
+footer{background:var(--deep);font-size:15px;display:grid;gap:12px;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+@media(min-width:760px){
+  section,header,footer{padding-block:72px}
+  .hero,.drama{grid-template-columns:1.2fr 1fr;align-items:center}
+  .list{grid-template-columns:1fr 1fr;gap:32px 48px}
+  .modes{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);margin:0;padding:0;overflow:visible}
+  .wide figure{grid-template-columns:1.5fr 1fr;gap:36px}
+  .files{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <div class="brand"><img src="icon.svg" alt=""><span>Tube<b>Sạch</b></span></div>
+    <h1>YouTube và phim ngắn TikTok, không quảng cáo</h1>
+    <p>Xem liền mạch, nghe cả khi tắt màn hình. Có YouTube, Shorts, YouTube Music, YouTube Kids và TikTok. Miễn phí, tiếng Việt, dùng được trên điện thoại, máy tính bảng và tivi Android.</p>
+    <a class="button" href="https://github.com/dinhtrongdatdev/tube/releases/latest/download/TubeSach-arm64.apk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.500 3h3v9l3.500-3.500 2 2-7 7-7-7 2-2 3.500 3.500zM4 18.500h16v2.500H4z"/></svg>
+      Tải cho điện thoại
+    </a>
+    <p class="small">Khoảng 103 MB, Android 8 trở lên. <a href="#cai-dat">Tivi hoặc máy cũ? Xem bản khác</a></p>
+  </div>
+  <div class="phone"><img src="anh/laixe.webp" width="540" height="1105" alt="Chế độ Lái xe: ba nút phát lớn, nút nói để tìm và các loại nhạc"></div>
+</header>
+
+<main>
+<section class="features">
+  <h2>Những thứ bạn dùng mỗi ngày</h2>
+  <ul class="list">
+    <li><h3>Chặn quảng cáo bằng uBlock Origin</h3><p>Bỏ quảng cáo trước và giữa video YouTube, trong Shorts và trên trang chủ. Bộ lọc tự cập nhật.</p></li>
+    <li><h3>Phát tiếp khi khóa màn hình</h3><p>Tạm dừng, chuyển bài ngay trên màn hình khóa và thanh thông báo.</p></li>
+    <li><h3>Tua nhanh tới x3</h3><p>Chọn từ 0,5x đến 3x, hoặc giữ nút tốc độ để tua x3 rồi thả ra là về như cũ.</p></li>
+    <li><h3>Hẹn giờ ngủ, tự tắt app</h3><p>Đặt theo phút hoặc tắt khi hết video đang xem.</p></li>
+    <li><h3>Lịch sử và Xem sau</h3><p>Bấm lưu là nhớ cả phút đang xem, với phim ngắn thì nhớ cả tập. Tất cả nằm trên máy bạn.</p></li>
+    <li><h3>Chọn chất lượng hình</h3><p>Từ 144p để tiết kiệm mạng tới mức cao nhất, áp dụng cho cả Shorts.</p></li>
+    <li><h3>Khóa chế độ</h3><p>Ông bà lỡ tay bấm Thoát cũng không mất màn hình quen dùng. Muốn thoát phải giữ nút 3 giây.</p></li>
+    <li><h3>Mở link chia sẻ</h3><p>Trong TikTok hay YouTube, bấm Chia sẻ rồi chọn TubeSạch là phát ngay.</p></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Mỗi hoàn cảnh một chế độ</h2>
+  <ul class="modes" tabindex="0" aria-label="Ảnh các chế độ">
+    <li><img src="anh/chon.webp" width="540" height="1105" loading="lazy" alt="Màn hình chọn chế độ"><h3>Chọn khi mở lần đầu</h3><p>Đổi chế độ lúc nào cũng được trong nút ⋮.</p></li>
+    <li><img src="anh/binhthuong.webp" width="540" height="1105" loading="lazy" alt="Trang chủ YouTube trong TubeSạch"><h3>Bình thường</h3><p>YouTube đầy đủ, bỏ quảng cáo, bỏ bình luận.</p></li>
+    <li><img src="anh/laixe.webp" width="540" height="1105" loading="lazy" alt="Chế độ Lái xe"><h3>Lái xe</h3><p>Nói tên bài là phát. Hết bài tự sang bài cùng loại.</p></li>
+    <li><img src="anh/lontuoi.webp" width="540" height="1105" loading="lazy" alt="Chế độ Người lớn tuổi"><h3>Người lớn tuổi</h3><p>Nền sáng, chữ rất to: nhạc xưa, cải lương, tin tức.</p></li>
+    <li><img src="anh/karaoke.webp" width="540" height="1105" loading="lazy" alt="Chế độ Karaoke"><h3>Karaoke</h3><p>Tìm gì cũng ra bản karaoke. Bấm + để xếp hàng chờ.</p></li>
+    <li><img src="anh/sukien.webp" width="540" height="1105" loading="lazy" alt="Chế độ Sự kiện với danh sách bài"><h3>Sự kiện, lễ hội</h3><p>Kéo để đổi thứ tự, ghim bài lên đầu, tắt thông báo và từ chối cuộc gọi khi đang phát.</p></li>
+    <li><img src="anh/tiktok.webp" width="540" height="1105" loading="lazy" alt="Dòng video TikTok trong TubeSạch"><h3>TikTok</h3><p>Vuốt như app gốc. Chọn xem tất cả hoặc chỉ phim ngắn.</p></li>
+    <li><img src="anh/phim.webp" width="540" height="1105" loading="lazy" alt="Chọn loại phim"><h3>Xem phim</h3><p>Chọn loại phim, bấm là tự toàn màn hình ngang.</p></li>
+    <li><img src="anh/chobe.webp" width="540" height="1105" loading="lazy" alt="YouTube Kids trong chế độ Cho bé"><h3>Cho bé</h3><p>YouTube Kids mỗi hàng một video, vuốt để đổi, khóa bằng mã PIN.</p></li>
+    <li><img src="anh/congtruong.webp" width="540" height="1105" loading="lazy" alt="Chế độ Công trường"><h3>Công trường, xưởng</h3><p>Nút rất to, khóa chạm để khỏi bấm nhầm.</p></li>
+    <li><img src="anh/hoctap.webp" width="540" height="1105" loading="lazy" alt="Chế độ Học tập"><h3>Học tập, làm việc</h3><p>Nhạc không lời: lofi, piano, tiếng mưa.</p></li>
+    <li><img src="anh/ngu.webp" width="540" height="1105" loading="lazy" alt="Chế độ Ngủ"><h3>Ngủ</h3><p>Màn hình tối, tiếng mưa, truyện đêm khuya, tự tắt sau 45 phút.</p></li>
+  </ul>
+  <p class="small">Hình bìa và video trong ảnh được làm mờ vì thuộc về người đăng.</p>
+</section>
+
+<section class="wide">
+  <h2>Trên tivi và trên xe</h2>
+  <figure><img src="anh/karaoke-tivi.webp" width="1200" height="610" loading="lazy" alt="Karaoke trên tivi với hàng nút Nói tên bài, Gõ tên bài, Hàng chờ, Bài tiếp">
+    <figcaption><h3>Hát karaoke bằng điều khiển</h3><p>Nói tên bài, bấm OK, chọn Hát ngay là lên toàn màn hình. Dùng trọn app bằng nút mũi tên, cả TikTok và YouTube Kids.</p></figcaption></figure>
+  <figure><img src="anh/laixe-xe.webp" width="1280" height="652" loading="lazy" alt="Chế độ Lái xe trên màn hình ngang của ô tô">
+    <figcaption><h3>Màn hình Android trên ô tô</h3><p>Nút to, vừa một màn hình ngang. Mặc định chỉ phát tiếng; khi xe đỗ có thể bật hình, chọn bài là tự phóng to. Chỉ dùng cho màn hình chạy Android, không phải Android Auto.</p></figcaption></figure>
+</section>
+
+<section class="drama">
+  <div>
+    <h2>Phim ngắn TikTok, xem một mạch</h2>
+    <p>Video quảng cáo bị bỏ khỏi danh sách trước khi kịp hiện ra, nên vuốt là tới phim.</p>
+    <ul>
+      <li>Hết tập tự sang tập sau, nhớ tập đang xem dở</li>
+      <li>Danh sách tập và phim liên quan ngay dưới video</li>
+      <li>Lưu xem sau, mở lại đúng tập và đúng phút</li>
+      <li>Phóng to toàn màn hình, phim ngang tự xoay ngang</li>
+      <li>Tắt màn hình vẫn nghe tiếp, hết tập vẫn tự sang tập</li>
+    </ul>
+    <p class="small">Phim ngắn cần đăng nhập TikTok (miễn phí). TikTok có thể hỏi câu đố xác minh. Video người dùng tự đăng có nhãn hợp tác trả phí vẫn có thể xuất hiện.</p>
+  </div>
+  <div class="phone"><img src="anh/phimngan.webp" width="540" height="1105" loading="lazy" alt="Màn xem phim ngắn: video ở trên, tab Phim liên quan và danh sách tập ở dưới"></div>
+</section>
+
+<section class="kids">
+  <h2>Cho bé xem mà vẫn yên tâm</h2>
+  <p>Chế độ Cho bé khóa bằng mã PIN, tắt mở lại app vẫn khóa. Video bị chặn được bỏ qua trong im lặng: app tự sang video khác hoặc về trang chủ.</p>
+  <ul>
+    <li>YouTube Kids mỗi hàng một video, danh mục có chữ, vuốt lên là sang video khác</li>
+    <li>Chặn theo kênh, từng video, từ khóa hoặc thể loại</li>
+    <li>Ẩn video nước ngoài, dựa trên tiếng Việt trong tiêu đề</li>
+    <li>Chặn video có nhiều lượt không thích hơn mức bạn đặt (số ước tính)</li>
+    <li>Không hiện bình luận và nút đánh giá của YouTube</li>
+  </ul>
+</section>
+
+<section id="cai-dat">
+  <h2>Cài trong ba bước</h2>
+  <ol class="steps">
+    <li><span><b>Tải file APK</b> đúng loại máy ở bên dưới.</span></li>
+    <li><span><b>Mở file vừa tải.</b> Android sẽ hỏi quyền cài ứng dụng từ trình duyệt, bạn cho phép một lần.</span></li>
+    <li><span><b>Mở TubeSạch.</b> Lần đầu mất vài giây để bật bộ chặn quảng cáo.</span></li>
+  </ol>
+  <div class="files">
+    <a href="https://github.com/dinhtrongdatdev/tube/releases/latest/download/TubeSach-arm64.apk"><b>Điện thoại, máy tính bảng</b><span>Bản ARM 64-bit, cho hầu hết máy từ 2017 tới nay</span></a>
+    <a href="https://github.com/dinhtrongdatdev/tube/releases/latest/download/TubeSach-arm32.apk"><b>Tivi Android, TV box, máy cũ</b><span>Bản ARM 32-bit, chọn bản này nếu bản kia báo không cài được</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>TubeSạch</b>, tác giả Đinh Trọng Đạt. <a href="https://histay.vn">histay.vn</a>, <a href="mailto:lienhe@histay.vn">lienhe@histay.vn</a></p>
+  <p>Ứng dụng không thuộc YouTube, Google hay TikTok. Chặn quảng cáo có thể trái điều khoản sử dụng của các dịch vụ này và có thể ngừng hoạt động khi họ thay đổi. Phát nhạc nơi công cộng cần giấy phép tác quyền riêng.</p>
+  <p>Dùng <a href="https://github.com/gorhill/uBlock">uBlock Origin</a> (GPL-3.0) và <a href="https://github.com/mozilla/geckoview">GeckoView</a> của Mozilla (MPL-2.0).</p>
+</footer>
+</body>
+</html>
